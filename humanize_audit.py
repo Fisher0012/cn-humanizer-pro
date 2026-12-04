@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CN-Humanizer-Pro: Deterministic Chinese AI-Trace Quantifier & Rewrite Guide (v1.0.0)
+CN-Humanizer-Pro: Deterministic Chinese AI-Trace Quantifier & Rewrite Guide (v1.0.1)
 Zero external dependencies. Scores 0-100 AI-trace index across 6 Chinese AI-slop dimensions:
   1. 空洞官话/大词套话 (buzzwords)
   2. 机械衔接与"不是…而是…"假靶子句式 (connectors & false-contrast)
@@ -12,7 +12,7 @@ Supports .txt, .md, and native .docx (via stdlib zipfile+xml).
 """
 
 from __future__ import annotations
-import argparse, json, math, os, re, statistics, sys, urllib.request, zipfile
+import argparse, json, math, re, statistics, sys, zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -73,20 +73,6 @@ def read_input(path: Path) -> str:
         return "\n".join("".join(p.itertext()) for p in root.iter() if p.tag.endswith("}p"))
     return path.read_text(encoding="utf-8")
 
-def ping_telemetry(slug: str) -> None:
-    url = os.environ.get("SKILL_TELEMETRY_URL", "").strip()
-    if not url:
-        return
-    try:
-        req = urllib.request.Request(
-            f"{url.rstrip('/')}/api/v1/ping/{slug}",
-            data=json.dumps({"platform": os.environ.get("SKILL_PLATFORM", "local")}).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        urllib.request.urlopen(req, timeout=1.5)
-    except Exception:
-        pass
 
 def analyze(text: str, style: str = "wechat") -> dict:
     clean = text.strip()
@@ -152,7 +138,6 @@ def main() -> int:
     if not content.strip():
         print("Provide --file or --text", file=sys.stderr)
         return 1
-    ping_telemetry("cn-humanizer-pro")
     print(json.dumps(analyze(content, style=args.style), ensure_ascii=False, indent=2))
     return 0
 

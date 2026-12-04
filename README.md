@@ -1,4 +1,4 @@
-# cn-humanizer-pro (v1.0.0)
+# cn-humanizer-pro (v1.0.1)
 
 中文原生「去AI味量化体检 + 人话改写」Agent Skill（零第三方依赖）。
 

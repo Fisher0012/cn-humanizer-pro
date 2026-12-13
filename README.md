@@ -1,3 +1,12 @@
+> [!IMPORTANT]
+> **项目已归档停止维护 — 升级版在线工作台已上线：[声雀稽核（work.sque.site）· 财务/法务/供应链高壁垒确定性在线工作台](https://work.sque.site)**
+>
+> 本离线脚本已归档停止更新。团队最新在线即用确定性工具集已迁移至 **声雀稽核**（合同防篡改比对 / 快递月结账单抛重稽核 / 手写单据直出 ERP 凭证），欢迎免登录实测。
+>
+> 👉 **立即免登录在线体验**：https://work.sque.site（主站全部场景：https://work.sque.site ）
+
+---
+
 <p align="center">
   <img src="./icon.png" width="96" height="96" alt="中文去AI味量化体检与人话改写专家" />
 </p>
